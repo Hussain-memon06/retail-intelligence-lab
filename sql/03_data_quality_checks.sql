@@ -16,3 +16,11 @@ SELECT
         2
     ) AS percent_missing_customer_id
 FROM retail_transactions;
+
+-- How many cancellation Lines have no customer ID?
+
+SELECT COUNT(*) AS cancellation_lines_missing_customer_id
+FROM retail_transactions
+WHERE invoice LIKE 'C%'
+  AND customer_id IS NULL;
+
