@@ -44,4 +44,14 @@ GROUP BY
     END
 ORDER BY transaction_type;
 
-    
+-- Which countries contain the most non-cancellation lines with missing customer IDs?
+
+SELECT
+    country,
+    COUNT(*) AS lines_missing_customer_id
+FROM retail_transactions
+WHERE invoice NOT LIKE 'C%'
+    AND customer_id IS NULL
+GROUP BY country
+ORDER BY lines_missing_customer_id DESC
+LIMIT 10;
