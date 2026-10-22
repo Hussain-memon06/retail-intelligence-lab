@@ -1,3 +1,18 @@
+-- Business question: How many transaction lines lack a customer ID?
+-- Result: 243,007 lines, or about 22.77% of all transaction lines.
+
 SELECT COUNT(*) AS lines_missing_customer_id
 FROM retail_transactions
 WHERE customer_id IS NULL;
+
+-- What percentage of transaction Lines have no customer ID?
+
+SELECT
+    COUNT(*) AS total_lines,
+    COUNT(customer_id) AS lines_with_customer_id,
+    COUNT(*) - COUNT(customer_id) AS lines_missing_customer_id,
+    ROUND(
+        100.0 * (COUNT(*) - COUNT(customer_id)) / COUNT(*),
+        2
+    ) AS percent_missing_customer_id
+FROM retail_transactions;
