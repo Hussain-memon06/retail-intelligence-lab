@@ -24,3 +24,24 @@ FROM retail_transactions
 WHERE invoice LIKE 'C%'
   AND customer_id IS NULL;
 
+-- Compare missing customer-ID rates for cancellation and non-cancellation lines.
+SELECT
+    CASE
+        WHEN invoice LIKE 'C%' THEN 'cancellation'
+        ELSE 'non_cancellation'
+    END AS transaction_type,
+    COUNT(*) AS total_lines,
+    COUNT(*) FILTER (WHERE customer_id IS NULL) AS lines_missing_customer_id,
+    ROUND(
+        100.0 * COUNT(*) FILTER (WHERE customer_id is NULL) / COUNT(*),
+        2
+    )   AS percent_missing_customer_id
+FROM retail_transactions
+GROUP BY
+    CASE
+        WHEN invoice LIKE 'C%' THEN 'cancellation'
+        ELSE 'non_cancellation'
+    END
+ORDER BY transaction_type;
+
+    
