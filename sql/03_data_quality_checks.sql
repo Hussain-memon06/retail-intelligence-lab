@@ -91,3 +91,18 @@ SELECT
     invoice_date
 FROM retail_transactions
 WHERE invoice = 'C496350';
+
+-- Check for missing invoice references.
+SELECT COUNT(*) AS lines_missing_invoices
+FROM retail_transactions
+WHERE invoice IS NULL;
+
+-- Inspect all bad-debt adjustments, including positive amounts.
+SELECT
+    invoice,
+    description,
+    quantity,
+    price,
+    quantity * price AS line_amount
+FROM retail_transactions
+WHERE description = 'Adjust bad debt';
