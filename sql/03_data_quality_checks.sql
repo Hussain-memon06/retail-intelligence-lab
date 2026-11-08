@@ -72,3 +72,22 @@ WHERE invoice NOT LIKE 'C%'
 GROUP BY country
 HAVING COUNT(*) >= 100
 ORDER BY percent_missing_customer_id DESC;
+
+-- Investigate cancellation references with zero or positive quantities.
+SELECT invoice, description, quantity
+FROM retail_transactions
+WHERE invoice LIKE 'C%'
+  AND quantity >= 0;
+
+-- Inspect the observed exception and calculate its signed line amount.
+SELECT
+    invoice,
+    stock_code,
+    description,
+    quantity,
+    price,
+    quantity * price AS line_amount,
+    customer_id,
+    invoice_date
+FROM retail_transactions
+WHERE invoice = 'C496350';
