@@ -106,3 +106,35 @@ SELECT
     quantity * price AS line_amount
 FROM retail_transactions
 WHERE description = 'Adjust bad debt';
+
+-- Count bad-debt adjustment lines and calculate their net amount.
+SELECT
+    COUNT(*) AS adjustment_lines,
+    SUM(quantity * price) AS net_bad_debt_adjustment
+FROM retail_transactions
+WHERE description = 'Adjust bad debt';
+
+-- Inspect all transaction lines for one invoice.
+SELECT *
+FROM retail_transactions
+WHERE invoice = '489434'
+ORDER BY stock_code;
+
+-- Find sets of transaction lines with identical values in all eight columns.
+SELECT
+    invoice, stock_code, description, quantity,
+    invoice_date, price, customer_id, country,
+    COUNT(*) AS occurrences
+FROM retail_transactions
+GROUP BY
+    invoice, stock_code, description, quantity,
+    invoice_date, price, customer_id, country
+HAVING COUNT(*) > 1
+ORDER BY occurrences DESC
+LIMIT 5;
+
+-- Inspect the invoice with the most repeated line in our sample.
+SELECT stock_code, description, quantity, price
+FROM retail_transactions
+WHERE invoice = '555524'
+ORDER BY stock_code;
