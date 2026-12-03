@@ -138,3 +138,15 @@ SELECT stock_code, description, quantity, price
 FROM retail_transactions
 WHERE invoice = '555524'
 ORDER BY stock_code;
+
+-- Estimate how many rows would be left over if each exact match counted once.
+WITH exact_match_groups AS (
+    SELECT COUNT(*) AS occurrences
+    FROM retail_transactions
+    GROUP BY
+        invoice, stock_code, description, quantity,
+        invoice_date, price, customer_id, country
+    HAVING COUNT(*) > 1
+)
+SELECT SUM(occurrences - 1) AS extra_rows
+FROM exact_match_groups;
