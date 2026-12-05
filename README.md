@@ -2,6 +2,16 @@
 
 If a retail manager sees sales rise, did customers place more orders or spend more per order? This project investigates that question by month and country. The first reporting decision is what to count as an order and which transaction lines belong in sales.
 
+## Power BI Sales Overview
+
+![Power BI dashboard showing November 2011 sales, orders, average order value, and a monthly sales trend](sales-overview.png)
+
+**November 2011 sales reached £1.51 million, up 30.7% from October.** Orders rose from 2,040 to 2,769, while average order value fell from £566.17 to £545.14. More orders drove the increase.
+
+The chart covers December 2009 through November 2011. December 2011 is excluded from the trend because the dataset covers only its first nine days.
+
+[Monthly reporting SQL](sql/04_monthly_sales.sql) · [Monthly data used in Power BI](data/monthly_sales.csv)
+
 ## Data and method
 
 Daqing Chen’s *Online Retail II* (2012) records transactions for a UK online retailer from 1 December 2009 to 9 December 2011. Prices are in pounds sterling. The project combines the two original Excel sheets into a CSV, preserving the eight source columns and missing customer IDs. [UCI dataset and workbook](https://doi.org/10.24432/C5CG6D) · [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/)
@@ -49,4 +59,4 @@ Expected result across both sheets: `6` and `-147614.0800`. The row-level query 
 
 ## Current status
 
-The workbook exploration, CSV export, SQL schema and checks for missing IDs, cancellation signs, adjustments and repeated lines are in the repository. The sales and order summaries are exploratory. Work remains to resolve overlap between worksheets and repeated lines, finalize the sales and order definitions, and reconcile the results in SQL and Excel before building the Power BI report.
+The Power BI Sales Overview is complete. I verified that the two source worksheets share 22,523 identical transaction lines from 1–9 December 2010. The monthly SQL counts that overlap once and produces the sales, order counts, and average order values used in the report.
